@@ -1,0 +1,62 @@
+<div class="rtc-editor-fields">
+  <label class="rtc-input-field">Название
+    <input type="text" name="name" value="{{colony.name}}" maxlength="100" required>
+  </label>
+  <div class="rtc-editor-row">
+    <label class="rtc-input-field">Тип планеты
+      <select name="type" required>
+        {{#each worldTypes}}<option value="{{label}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        <option value="custom" {{#if customType}}selected{{/if}}>Свой тип…</option>
+      </select>
+    </label>
+    <label class="rtc-input-field" {{#unless customType}}hidden{{/unless}}>Свой тип
+      <input type="text" name="customType" value="{{#if customType}}{{colony.type}}{{/if}}" maxlength="100" {{#if customType}}required{{/if}}>
+    </label>
+    <label class="rtc-input-field">Число слотов
+      <input type="number" name="capacity" value="{{colony.capacity}}" min="0" max="{{maxSlots}}" step="1" required aria-describedby="rtc-capacity-hint">
+    </label>
+  </div>
+  <p class="rtc-field-hint" id="rtc-capacity-hint">Проекты в убранных слотах остаются в списке проектов.</p>
+
+  <fieldset class="rtc-fieldset">
+    <legend>Арт планеты</legend>
+    <div class="rtc-art-grid">
+      {{#each artworks}}
+        <label class="rtc-art-choice">
+          <input type="radio" name="art" value="{{id}}" {{#if selected}}checked{{/if}}>
+          {{> "modules/rogue-trader-colonies/templates/planet.hbs" image}}
+          <span class="rtc-art-label">{{label}}</span>
+        </label>
+      {{/each}}
+      <label class="rtc-art-choice">
+        <input type="radio" name="art" value="custom" {{#if customArt}}checked{{/if}}>
+        <i class="fa-solid fa-image rtc-art-upload" aria-hidden="true"></i>
+        <span class="rtc-art-label">Свой арт</span>
+      </label>
+    </div>
+    <div class="rtc-art-path" data-custom-art-options {{#unless customArt}}hidden{{/unless}}>
+      <label class="rtc-input-field">Путь к файлу или ссылка на изображение
+        <input type="text" name="artPath" value="{{colony.artPath}}" {{#if customArt}}required{{/if}}>
+      </label>
+      <button type="button" class="rtc-button" data-pick-art>
+        <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Выбрать файл
+      </button>
+    </div>
+  </fieldset>
+
+  <fieldset class="rtc-fieldset">
+    <legend>Характеристики</legend>
+    <div class="rtc-editor-row">
+      {{#each stats}}
+        <label class="rtc-input-field">{{label}}<input type="number" name="{{key}}" value="{{value}}" step="any" required></label>
+      {{/each}}
+    </div>
+  </fieldset>
+  <label class="rtc-input-field">Описание планеты
+    <textarea name="description" rows="3" maxlength="1500">{{colony.description}}</textarea>
+  </label>
+  <div class="rtc-editor-row">
+    <label class="rtc-input-field">Особенности<textarea name="traits" rows="3" maxlength="4000">{{colony.traits}}</textarea></label>
+    <label class="rtc-input-field">События<textarea name="events" rows="3" maxlength="4000">{{colony.events}}</textarea></label>
+  </div>
+</div>

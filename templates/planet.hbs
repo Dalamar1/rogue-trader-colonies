@@ -1,0 +1,4 @@
+<span class="rtc-planet" aria-hidden="true"
+  {{#if crop}}style="--art-width: {{crop.width}}; --art-height: {{crop.height}}; --art-left: {{crop.left}}; --art-top: {{crop.top}};"{{/if}}>
+  <img src="{{url}}" alt="" decoding="async" {{#unless crop}}data-custom-planet{{/unless}}>
+</span>

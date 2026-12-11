@@ -1,0 +1,35 @@
+<div class="rtc-editor-fields">
+  {{#if presets}}
+    <label class="rtc-input-field">Шаблон сооружения
+      <select name="preset">
+        <option value="">Свой проект</option>
+        {{#each presets}}<option value="{{id}}">{{label}}</option>{{/each}}
+      </select>
+    </label>
+  {{/if}}
+  <label class="rtc-input-field">Название
+    <input type="text" name="name" value="{{project.name}}" maxlength="100" required>
+  </label>
+  <div class="rtc-editor-row">
+    <label class="rtc-input-field">Тип
+      <select name="kind" required>
+        {{#each kinds}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </label>
+    <label class="rtc-input-field">Статус
+      <select name="status" required>
+        {{#each statuses}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </label>
+    <label class="rtc-input-field">Размещение
+      <select name="slot">
+        {{#each slots}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </label>
+  </div>
+  <label class="rtc-input-field">Описание<textarea name="description" rows="3" maxlength="4000">{{project.description}}</textarea></label>
+  <div class="rtc-editor-row">
+    <label class="rtc-input-field">Условия и затраты<textarea name="costs" rows="3" maxlength="4000">{{project.costs}}</textarea></label>
+    <label class="rtc-input-field">Результат<textarea name="benefits" rows="3" maxlength="4000">{{project.benefits}}</textarea></label>
+  </div>
+</div>

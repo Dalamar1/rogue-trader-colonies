@@ -1,0 +1,175 @@
+<div class="rtc-workspace">
+  <aside class="rtc-rail" aria-label="Реестр колоний">
+    <div class="rtc-rail-heading">
+      <i class="fa-solid fa-globe" aria-hidden="true"></i>
+      <h2>Колонии</h2>
+    </div>
+    <nav class="rtc-rail-list" aria-label="Список колоний">
+      {{#each colonies}}
+        <button type="button" class="rtc-colony-link{{#if active}} is-active{{/if}}" data-action="selectColony"
+          data-id="{{id}}" {{#if active}}aria-current="true"{{/if}}>
+          {{> "modules/rogue-trader-colonies/templates/planet.hbs" planet}}
+          <span class="rtc-colony-label"><strong>{{name}}</strong><small>{{type}}</small></span>
+        </button>
+      {{/each}}
+    </nav>
+    {{#if canManage}}
+      <button type="button" class="rtc-button rtc-button-primary rtc-rail-create" data-action="newColony">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i> Новая колония
+      </button>
+    {{else}}
+      <span class="rtc-readonly"><i class="fa-solid fa-lock" aria-hidden="true"></i> Только просмотр</span>
+    {{/if}}
+  </aside>
+
+  <main class="rtc-main">
+    {{#if colony}}
+      <section class="rtc-hero" aria-labelledby="rtc-colony-title">
+        <p class="rtc-world-type"><i class="fa-solid fa-diamond" aria-hidden="true"></i>{{colony.type}}</p>
+        <h1 id="rtc-colony-title">{{colony.name}}</h1>
+        {{#if isOverview}}
+          {{#if colony.description}}<p class="rtc-description">{{colony.description}}</p>{{/if}}
+        {{/if}}
+      </section>
+
+      <div class="rtc-toolbar">
+        <div class="rtc-view-tabs" role="group" aria-label="Раздел колонии">
+          <button type="button" data-action="showOverview" aria-pressed="{{#if isOverview}}true{{else}}false{{/if}}">Обзор</button>
+          <button type="button" data-action="showProjects" aria-pressed="{{#if isOverview}}false{{else}}true{{/if}}">
+            Проекты <span class="rtc-tab-count">{{projects.length}}</span>
+          </button>
+        </div>
+        {{#if canManage}}
+          <div class="rtc-actions">
+            <button type="button" class="rtc-button" data-action="editColony">
+              <i class="fa-solid fa-pen" aria-hidden="true"></i> Редактировать
+            </button>
+            <button type="button" class="rtc-button rtc-icon-button rtc-danger" data-action="deleteColony" title="Удалить колонию" aria-label="Удалить колонию">
+              <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+            </button>
+          </div>
+        {{/if}}
+      </div>
+
+      {{#if isOverview}}
+        <div class="rtc-overview">
+          <section class="rtc-facilities" aria-labelledby="rtc-facilities-title">
+            <header class="rtc-section-heading">
+              <h2 id="rtc-facilities-title">Сооружения</h2>
+              <div class="rtc-occupancy" aria-label="Занято {{occupied}} из {{colony.capacity}} слотов">
+                <span><strong>{{occupied}}</strong> / {{colony.capacity}} занято</span>
+                {{#if colony.capacity}}<progress value="{{occupied}}" max="{{colony.capacity}}" aria-label="Занятые слоты"></progress>{{/if}}
+              </div>
+            </header>
+            <div class="rtc-plot">
+              {{#if leftSlots}}
+                <ul class="rtc-slot-bank rtc-slot-bank-left" aria-label="Левые слоты сооружений">
+                  {{#each leftSlots}}{{> "modules/rogue-trader-colonies/templates/slot.hbs" canManage=@root.canManage}}{{/each}}
+                </ul>
+              {{/if}}
+              <div class="rtc-orbit" aria-hidden="true">
+                {{> "modules/rogue-trader-colonies/templates/planet.hbs" planet}}
+              </div>
+              {{#if rightSlots}}
+                <ul class="rtc-slot-bank rtc-slot-bank-right" aria-label="Правые слоты сооружений">
+                  {{#each rightSlots}}{{> "modules/rogue-trader-colonies/templates/slot.hbs" canManage=@root.canManage}}{{/each}}
+                </ul>
+              {{/if}}
+            </div>
+            {{#if extraSlots}}
+              <ul class="rtc-slots" aria-label="Остальные слоты сооружений">
+                {{#each extraSlots}}{{> "modules/rogue-trader-colonies/templates/slot.hbs" canManage=@root.canManage}}{{/each}}
+              </ul>
+            {{/if}}
+            {{#unless colony.capacity}}<p class="rtc-muted rtc-empty-line">У колонии пока нет слотов для сооружений.</p>{{/unless}}
+          </section>
+
+          <aside class="rtc-readouts" aria-label="Сведения о колонии">
+            <section class="rtc-note" aria-labelledby="rtc-stats-title">
+              <h2 id="rtc-stats-title"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> Характеристики</h2>
+              <dl class="rtc-metrics">
+                {{#each metrics}}
+                  <div class="rtc-metric">
+                    <dt><i class="fa-solid {{icon}}" aria-hidden="true"></i> {{label}}</dt>
+                    <dd>{{value}}</dd>
+                  </div>
+                {{/each}}
+              </dl>
+            </section>
+            {{#if colony.traits}}
+              <section class="rtc-note">
+                <h2><i class="fa-solid fa-star" aria-hidden="true"></i> Особенности</h2>
+                <p>{{colony.traits}}</p>
+              </section>
+            {{/if}}
+            {{#if colony.events}}
+              <section class="rtc-note">
+                <h2><i class="fa-solid fa-scroll" aria-hidden="true"></i> События</h2>
+                <p>{{colony.events}}</p>
+              </section>
+            {{/if}}
+          </aside>
+        </div>
+      {{else}}
+        <div class="rtc-project-layout">
+          <div class="rtc-project-menu">
+            {{#if canManage}}
+              <button type="button" class="rtc-button rtc-button-primary" data-action="newProject">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> Новый проект
+              </button>
+            {{/if}}
+            {{#if projects}}
+              <nav class="rtc-project-list" aria-label="Список проектов">
+                {{#each projects}}
+                  <button type="button" class="rtc-project-link{{#if active}} is-active{{/if}}" data-action="selectProject" data-id="{{id}}"
+                    {{#if active}}aria-current="true"{{/if}} data-status="{{status}}">
+                    <i class="fa-solid {{icon}} rtc-project-icon" aria-hidden="true"></i>
+                    <span><strong>{{name}}</strong><small>{{statusLabel}}</small></span>
+                  </button>
+                {{/each}}
+              </nav>
+            {{/if}}
+          </div>
+          {{#if project}}
+            <article class="rtc-project-detail" aria-labelledby="rtc-project-title">
+              <header class="rtc-project-heading">
+                <i class="fa-solid {{project.icon}} rtc-project-emblem" aria-hidden="true"></i>
+                <div>
+                  <p class="rtc-project-kind">{{project.kindLabel}}</p>
+                  <h2 id="rtc-project-title">{{project.name}}</h2>
+                </div>
+              </header>
+              <div class="rtc-project-meta">
+                <span class="rtc-status" data-status="{{project.status}}"><i class="fa-solid {{project.statusIcon}}" aria-hidden="true"></i> {{project.statusLabel}}</span>
+                <span>{{#if project.slot}}Слот {{project.slot}}{{else}}Без слота{{/if}}</span>
+              </div>
+              {{#if project.description}}<p class="rtc-project-description">{{project.description}}</p>{{/if}}
+              {{#if project.hasTallies}}
+                <div class="rtc-project-tallies">
+                  {{#if project.costs}}<section class="rtc-project-text"><h3>Условия и затраты</h3><p>{{project.costs}}</p></section>{{/if}}
+                  {{#if project.benefits}}<section class="rtc-project-text"><h3>Результат</h3><p>{{project.benefits}}</p></section>{{/if}}
+                </div>
+              {{/if}}
+              {{#if canManage}}
+                <div class="rtc-actions rtc-project-actions">
+                  <button type="button" class="rtc-button" data-action="editProject"><i class="fa-solid fa-pen" aria-hidden="true"></i> Изменить проект</button>
+                  <button type="button" class="rtc-button rtc-icon-button rtc-danger" data-action="deleteProject" title="Удалить проект" aria-label="Удалить проект">
+                    <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                  </button>
+                </div>
+              {{/if}}
+            </article>
+          {{else}}
+            <div class="rtc-project-detail rtc-empty-projects"><i class="fa-solid fa-cubes" aria-hidden="true"></i><p>У колонии пока нет проектов.</p></div>
+          {{/if}}
+        </div>
+      {{/if}}
+    {{else}}
+      <div class="rtc-empty-register">
+        <i class="fa-solid fa-globe" aria-hidden="true"></i>
+        <h1>Пока нет колоний</h1>
+        {{#if canManage}}<p>Добавьте планету и задайте её характеристики.</p>{{/if}}
+      </div>
+    {{/if}}
+  </main>
+</div>

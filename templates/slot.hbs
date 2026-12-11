@@ -1,0 +1,24 @@
+<li>
+  {{#if project}}
+    <button type="button" class="rtc-slot is-occupied" data-action="selectProject" data-id="{{project.id}}" data-status="{{project.status}}"
+      aria-label="Слот {{number}}. {{project.name}}. {{project.statusLabel}}" title="Слот {{number}} · {{project.name}} · {{project.statusLabel}}">
+      <span class="rtc-slot-number" aria-hidden="true">{{number}}</span>
+      <i class="fa-solid {{project.icon}} rtc-slot-icon" aria-hidden="true"></i>
+      <strong>{{project.name}}</strong>
+      <small>{{project.statusLabel}}</small>
+    </button>
+  {{else if canManage}}
+    <button type="button" class="rtc-slot is-empty" data-action="chooseSlot" data-slot="{{number}}"
+      aria-label="Назначить сооружение в слот {{number}}" title="Назначить сооружение в слот {{number}}">
+      <span class="rtc-slot-number" aria-hidden="true">{{number}}</span>
+      <i class="fa-solid fa-plus rtc-slot-icon" aria-hidden="true"></i>
+      <small>Свободно</small>
+    </button>
+  {{else}}
+    <div class="rtc-slot is-empty" title="Слот {{number}} свободен">
+      <span class="rtc-slot-number">{{number}}</span>
+      <i class="fa-solid fa-circle rtc-slot-icon" aria-hidden="true"></i>
+      <small>Свободно</small>
+    </div>
+  {{/if}}
+</li>

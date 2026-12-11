@@ -1,0 +1,24 @@
+<div class="rtc-side-panel">
+  <div class="rtc-side-heading">
+    <h2>Колонии</h2>
+    <button type="button" class="rtc-button rtc-icon-button" data-action="openRegister" title="Открыть реестр" aria-label="Открыть реестр">
+      <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i>
+    </button>
+  </div>
+  {{#if canManage}}
+    <button type="button" class="rtc-button rtc-button-primary" data-action="newColony">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i> Новая колония
+    </button>
+  {{/if}}
+  <div class="rtc-side-list">
+    {{#each colonies}}
+      <button type="button" class="rtc-colony-link" data-action="openColony" data-id="{{id}}">
+        {{> "modules/rogue-trader-colonies/templates/planet.hbs" planet}}
+        <span class="rtc-colony-label"><strong>{{name}}</strong><small>{{type}}</small></span>
+        <i class="fa-solid fa-angle-right rtc-arrow" aria-hidden="true"></i>
+      </button>
+    {{else}}
+      <p class="rtc-muted">В реестре ещё нет колоний.</p>
+    {{/each}}
+  </div>
+</div>
